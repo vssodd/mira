@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Mira: cloud level, official PR trails and weather along your route on Madeira, in 2D and 3D.">
+<meta name="color-scheme" content="dark">
+<title>Mira · Madeira weather & trails</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" data-keep-lang><svg viewBox="18 18 72 72" aria-hidden="true"><defs><clipPath id="ic"><rect x="18" y="18" width="72" height="72" rx="18"/></clipPath></defs><g clip-path="url(#ic)"><path d="M0,0h42v108h-42z" fill="#0B3D91"/><path d="M42,0h24v108h-24z" fill="#F7C22B"/><path d="M66,0h42v108h-42z" fill="#0B3D91"/><path d="M66,42m-11.5,0a11.5,11.5 0,1 1,23 0a11.5,11.5 0,1 1,-23 0" fill="#FFFFFF"/><path d="M66,42m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" fill="#FF7A1A"/><path d="M63.5,39.5m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" fill="#FFA040"/><path d="M30,60 L56,60 C60,60 62.5,57.2 62.5,54 C62.5,50.8 59.8,48.5 56.6,48.9 C55.7,44.8 52,42 47.8,42 C42.8,42 39.1,45.6 38.6,49.8 C34.5,49.3 29.5,51.6 29.5,55.7 C29.5,58 29.6,60 30,60 Z" fill="#FFFFFF"/><path d="M10,78 L10,72 C16,70.5 20,69 25,69 L31,65.5 L36,66.5 L42,62 L47,63 L53,58 L58,60.5 L63,60 L68,64 L72,64.5 L75,69 L77,78 Z" fill="#B24A33"/><path d="M10,78 L10,75.5 C18,74.8 26,74 34,73.2 L46,71.5 L58,70 L68,70 L74,71.5 L76,74 L77,78 Z" fill="#7E2F22"/><path d="M26,71 L38,68.2 M44,66.8 L55,63.8 M59,64.2 L70,66.8" fill="none" stroke="#D9835A" stroke-width="0.9" stroke-linecap="round"/><path d="M10,72 C16,70.5 20,69 25,69 L31,65.5 L36,66.5 L42,62 L47,63 L53,58 L55,59.2 L47.5,65 L42.5,64.6 L36.5,68.6 L31.5,68.2 L25.5,71.4 C20,71.4 16,72.6 10,74 Z" fill="#4F8F3B"/><path d="M80,78 L81.2,73.8 L83.4,72.6 L85.2,74.8 L86,78 Z" fill="#8C3826"/><path d="M0,77.5h108v30.5h-108z" fill="#0E4C8F"/><path d="M34,83 q3.5,-2.2 7,0 t7,0 t7,0 M60,87.5 q3.5,-2.2 7,0 t7,0 M40,91.5 q3.5,-2.2 7,0 t7,0" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.5" stroke-linecap="round"/></g></svg><span>Mira</span></a>
+  <nav class="links" aria-label="Site"><a href="index.html" data-keep-lang aria-current="page"><span data-lang="en">Home</span><span data-lang="de">Start</span><span data-lang="pt">Início</span><span data-lang="ru">Главная</span></a><a href="privacy.html" data-keep-lang><span data-lang="en">Privacy</span><span data-lang="de">Datenschutz</span><span data-lang="pt">Privacidade</span><span data-lang="ru">Конфиденциальность</span></a><a href="terms.html" data-keep-lang><span data-lang="en">Terms</span><span data-lang="de">Bedingungen</span><span data-lang="pt">Termos</span><span data-lang="ru">Условия</span></a><a href="rules.html" data-keep-lang><span data-lang="en">Community rules</span><span data-lang="de">Community-Regeln</span><span data-lang="pt">Regras</span><span data-lang="ru">Правила</span></a><a href="delete.html" data-keep-lang><span data-lang="en">Delete account</span><span data-lang="de">Konto löschen</span><span data-lang="pt">Apagar conta</span><span data-lang="ru">Удалить аккаунт</span></a><a href="sources.html" data-keep-lang><span data-lang="en">Sources</span><span data-lang="de">Quellen</span><span data-lang="pt">Fontes</span><span data-lang="ru">Источники</span></a></nav>
+  <div class="lang-switch" aria-label="Language">
+    <a href="?lang=en" data-l="en">EN</a><a href="?lang=de" data-l="de">DE</a><a href="?lang=pt" data-l="pt">PT</a><a href="?lang=ru" data-l="ru">RU</a>
+  </div>
+</div></header>
+<main><div class="wrap">
+<section class="hero"><div data-lang="en">
+<h1>Weather and trails of Madeira, at the height you will walk</h1>
+<p class="lead">Mira shows where the clouds sit on the mountains, which official PR trails are open, and the weather along your
+route, in 2D and 3D. It builds a plan for each day, guides you on the trail and warns you if you leave it.</p>
+</div>
+<div data-lang="de">
+<h1>Wetter und Wanderwege auf Madeira, auf der Höhe, auf der Sie gehen</h1>
+<p class="lead">Mira zeigt, wo die Wolken an den Bergen liegen, welche offiziellen PR-Wege offen sind und das Wetter entlang Ihrer
+Route, in 2D und 3D. Die App stellt Tagespläne zusammen, führt Sie auf dem Weg und warnt, wenn Sie ihn verlassen.</p>
+</div>
+<div data-lang="pt">
+<h1>O tempo e os trilhos da Madeira, à altura a que vai caminhar</h1>
+<p class="lead">A Mira mostra onde estão as nuvens nas montanhas, que trilhos PR oficiais estão abertos e o tempo ao longo do
+percurso, em 2D e 3D. Prepara um plano para cada dia, guia-o no trilho e avisa se sair dele.</p>
+</div>
+<div data-lang="ru">
+<h1>Погода и тропы Мадейры на той высоте, где вы пойдёте</h1>
+<p class="lead">Mira показывает, где в горах лежат облака, какие официальные тропы PR открыты и какая погода по всему маршруту,
+в 2D и 3D. Приложение составляет план на каждый день, ведёт по тропе и предупреждает, если вы с неё сошли.</p>
+</div><div data-lang="en">
+<div class="shots" tabindex="0"><img src="assets/shots/en-1.webp" width="540" height="960" loading="lazy" alt="Weather map of the island"><img src="assets/shots/en-7.webp" width="540" height="960" loading="lazy" alt="Trails on the 3D map"><img src="assets/shots/en-4.webp" width="540" height="960" loading="lazy" alt="Plan for the day"><img src="assets/shots/en-5.webp" width="540" height="960" loading="lazy" alt="Hike builder"><img src="assets/shots/en-6.webp" width="540" height="960" loading="lazy" alt="Trail status"></div>
+</div>
+<div data-lang="de">
+<div class="shots" tabindex="0"><img src="assets/shots/de-1.webp" width="540" height="960" loading="lazy" alt="Wetterkarte der Insel"><img src="assets/shots/de-7.webp" width="540" height="960" loading="lazy" alt="Wege auf der 3D-Karte"><img src="assets/shots/de-4.webp" width="540" height="960" loading="lazy" alt="Tagesplan"><img src="assets/shots/de-5.webp" width="540" height="960" loading="lazy" alt="Wanderplaner"><img src="assets/shots/de-6.webp" width="540" height="960" loading="lazy" alt="Status der Wege"></div>
+</div>
+<div data-lang="pt">
+<div class="shots" tabindex="0"><img src="assets/shots/pt-1.webp" width="540" height="960" loading="lazy" alt="Mapa do tempo da ilha"><img src="assets/shots/pt-7.webp" width="540" height="960" loading="lazy" alt="Trilhos no mapa 3D"><img src="assets/shots/pt-4.webp" width="540" height="960" loading="lazy" alt="Plano do dia"><img src="assets/shots/pt-5.webp" width="540" height="960" loading="lazy" alt="Criador de percursos"><img src="assets/shots/pt-6.webp" width="540" height="960" loading="lazy" alt="Estado dos trilhos"></div>
+</div>
+<div data-lang="ru">
+<div class="shots" tabindex="0"><img src="assets/shots/ru-1.webp" width="540" height="960" loading="lazy" alt="Карта погоды острова"><img src="assets/shots/ru-7.webp" width="540" height="960" loading="lazy" alt="Тропы на 3D-карте"><img src="assets/shots/ru-4.webp" width="540" height="960" loading="lazy" alt="План дня"><img src="assets/shots/ru-5.webp" width="540" height="960" loading="lazy" alt="Конструктор походов"><img src="assets/shots/ru-6.webp" width="540" height="960" loading="lazy" alt="Статус троп"></div>
+</div><div class="row"><span class="cta soon"><span data-lang="en">Coming soon to Google Play</span><span data-lang="de">Bald bei Google Play</span><span data-lang="pt">Em breve no Google Play</span><span data-lang="ru">Скоро в Google Play</span></span>
+<a class="cta ghost" href="privacy.html" data-keep-lang><span data-lang="en">Privacy</span><span data-lang="de">Datenschutz</span><span data-lang="pt">Privacidade</span><span data-lang="ru">Конфиденциальность</span></a></div></section><div class="grid"><div class="card"><h3><span data-lang="en">Cloud level</span><span data-lang="de">Wolkenhöhe</span><span data-lang="pt">Altura das nuvens</span><span data-lang="ru">Уровень облаков</span></h3><p><span data-lang="en">Cloud base and tops by hour, and whether summits are above the clouds.</span><span data-lang="de">Wolkenunter- und -obergrenze pro Stunde und ob die Gipfel darüber liegen.</span><span data-lang="pt">Base e topo das nuvens por hora e se os picos ficam acima delas.</span><span data-lang="ru">Нижняя и верхняя граница облаков по часам и видно ли вершины.</span></p></div><div class="card"><h3><span data-lang="en">Official trails</span><span data-lang="de">Offizielle Wege</span><span data-lang="pt">Trilhos oficiais</span><span data-lang="ru">Официальные тропы</span></h3><p><span data-lang="en">All PR trails with profiles; walk a whole trail, part of it or there and back.</span><span data-lang="de">Alle PR-Wege mit Profil; ganz, teilweise oder hin und zurück.</span><span data-lang="pt">Todos os trilhos PR com perfil; completos, em parte ou ida e volta.</span><span data-lang="ru">Все тропы PR с профилем: целиком, частично или туда и обратно.</span></p></div><div class="card"><h3><span data-lang="en">2D and 3D map</span><span data-lang="de">Karte in 2D und 3D</span><span data-lang="pt">Mapa 2D e 3D</span><span data-lang="ru">Карта 2D и 3D</span></h3><p><span data-lang="en">Temperature, wind, rain and cloud layers on the relief of the island.</span><span data-lang="de">Temperatur, Wind, Regen und Wolken auf dem Relief der Insel.</span><span data-lang="pt">Temperatura, vento, chuva e nuvens sobre o relevo da ilha.</span><span data-lang="ru">Температура, ветер, дождь и облака на рельефе острова.</span></p></div><div class="card"><h3><span data-lang="en">No ads, no account needed</span><span data-lang="de">Ohne Werbung, ohne Kontozwang</span><span data-lang="pt">Sem anúncios, conta opcional</span><span data-lang="ru">Без рекламы, аккаунт не обязателен</span></h3><p><span data-lang="en">We do not keep a record of where you are: coordinates only go to the weather, map and route services you use.</span><span data-lang="de">Wir speichern nicht, wo Sie sind: Koordinaten gehen nur an die genutzten Wetter-, Karten- und Routendienste.</span><span data-lang="pt">Não guardamos onde está: as coordenadas só vão para os serviços de tempo, mapas e percursos que usa.</span><span data-lang="ru">Мы не храним, где вы находитесь: координаты уходят только в службы погоды, карт и маршрутов, которыми вы пользуетесь.</span></p></div></div><div data-lang="en">
+<h2>Contact</h2><p>Questions, bugs or a request about your data: <a data-cfg-mail="Mira"><span data-cfg="contactEmail"></span></a>.</p>
+</div>
+<div data-lang="de">
+<h2>Kontakt</h2><p>Fragen, Fehler oder Anliegen zu Ihren Daten: <a data-cfg-mail="Mira"><span data-cfg="contactEmail"></span></a>.</p>
+</div>
+<div data-lang="pt">
+<h2>Contacto</h2><p>Dúvidas, erros ou pedidos sobre os seus dados: <a data-cfg-mail="Mira"><span data-cfg="contactEmail"></span></a>.</p>
+</div>
+<div data-lang="ru">
+<h2>Связь</h2><p>Вопросы, ошибки или запросы о ваших данных: <a data-cfg-mail="Mira"><span data-cfg="contactEmail"></span></a>.</p>
+</div><div data-show-if="postalAddress" hidden><h2><span data-lang="en">Legal notice</span><span data-lang="de">Impressum</span><span data-lang="pt">Informação legal</span><span data-lang="ru">Сведения о владельце</span></h2><p><span data-cfg="ownerName"></span><br><span data-cfg="postalAddress"></span><br><span data-cfg="country"></span></p></div>
+</div></main>
+<footer class="bottom"><div class="wrap">
+  <span>© <span id="year">2026</span> <span data-cfg="ownerName"></span></span>
+  <a href="privacy.html" data-keep-lang><span data-lang="en">Privacy policy</span><span data-lang="de">Datenschutzerklärung</span><span data-lang="pt">Política de privacidade</span><span data-lang="ru">Политика конфиденциальности</span></a>
+  <a href="terms.html" data-keep-lang><span data-lang="en">Terms of use</span><span data-lang="de">Nutzungsbedingungen</span><span data-lang="pt">Termos de utilização</span><span data-lang="ru">Условия использования</span></a>
+  <a href="rules.html" data-keep-lang><span data-lang="en">Community rules</span><span data-lang="de">Community-Regeln</span><span data-lang="pt">Regras da comunidade</span><span data-lang="ru">Правила сообщества</span></a>
+  <a href="delete.html" data-keep-lang><span data-lang="en">Delete account</span><span data-lang="de">Konto löschen</span><span data-lang="pt">Apagar conta</span><span data-lang="ru">Удалить аккаунт</span></a>
+  <a data-cfg-mail="Mira"><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span><span data-lang="pt">Contacto</span><span data-lang="ru">Связаться</span></a>
+</div></footer>
+</body>
+</html>
