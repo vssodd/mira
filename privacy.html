@@ -65,9 +65,9 @@ account or content data.</li>
 <p>Creating an account is optional. If you do, the following is stored on our backend (Supabase, see section 5):</p>
 <div class="table-scroll"><table>
 <tr><th>Data</th><th>Why</th></tr>
-<tr><td>E-mail address and password (stored only as a secure hash), or your Google account e-mail if you sign in with Google</td><td>Sign-in, password reset, important notices about your account</td></tr>
+<tr><td>E-mail address and password (stored only as a secure hash), or your Google account e-mail, name and the address of your profile picture if you sign in with Google (name and picture are shown to you only)</td><td>Sign-in, password reset, important notices about your account</td></tr>
 <tr><td>Display name and a random user ID</td><td>Shown next to your posts</td></tr>
-<tr><td>Community posts: chat messages, reviews, ratings, votes and trail or weather reports, with the place they refer to</td><td>Shown to all users of the app</td></tr>
+<tr><td>Community posts: chat messages, reviews, replies to reviews, ratings, votes and trail or weather reports, with the place they refer to</td><td>Shown to all users of the app</td></tr>
 <tr><td>Reports you file about other posts</td><td>Moderation</td></tr>
 <tr><td>Cloud copy: saved points, plans, home-screen layout and app settings</td><td>Restore your setup on another phone</td></tr>
 <tr><td>Sign-in times and technical logs kept by Supabase</td><td>Security and abuse prevention</td></tr>
@@ -105,6 +105,7 @@ applicable; requests to public data services contain only coordinates and techni
 <h2 id="retention">7. How long data is kept</h2>
 <ul>
 <li>Account, profile, chat messages, reviews and cloud copy: until you delete them or your account.</li>
+<li>A counter of what you post, kept against spam (time and kind only, no text): 24 hours.</li>
 <li>Trail and weather status reports expire automatically after 3 hours to 7 days, depending on the type.</li>
 <li>Posts hidden after repeated reports may be deleted by the developer.</li>
 <li>Technical logs at Supabase: kept for a short period (days) by the provider. Backups may hold deleted data for up to
@@ -167,9 +168,9 @@ Konto- oder Inhaltsdaten.</li>
 <p>Ein Konto ist freiwillig. Wenn Sie eines anlegen, wird bei unserem Backend (Supabase, Abschnitt 5) gespeichert:</p>
 <div class="table-scroll"><table>
 <tr><th>Daten</th><th>Zweck</th></tr>
-<tr><td>E-Mail-Adresse und Passwort (nur als sicherer Hash) oder die E-Mail Ihres Google-Kontos bei Google-Anmeldung</td><td>Anmeldung, Passwort-Zurücksetzen, wichtige Hinweise zum Konto</td></tr>
+<tr><td>E-Mail-Adresse und Passwort (nur als sicherer Hash) oder bei Google-Anmeldung E-Mail, Name und Adresse des Profilbilds Ihres Google-Kontos (Name und Bild sehen nur Sie)</td><td>Anmeldung, Passwort-Zurücksetzen, wichtige Hinweise zum Konto</td></tr>
 <tr><td>Anzeigename und zufällige Nutzer-ID</td><td>Wird neben Ihren Beiträgen angezeigt</td></tr>
-<tr><td>Community-Beiträge: Chat, Bewertungen, Stimmen, Weg- und Wettermeldungen mit dem betreffenden Ort</td><td>Für alle Nutzer sichtbar</td></tr>
+<tr><td>Community-Beiträge: Chat, Bewertungen, Antworten auf Bewertungen, Stimmen, Weg- und Wettermeldungen mit dem betreffenden Ort</td><td>Für alle Nutzer sichtbar</td></tr>
 <tr><td>Ihre Meldungen über andere Beiträge</td><td>Moderation</td></tr>
 <tr><td>Cloud-Kopie: gespeicherte Orte, Pläne, Startbildschirm und Einstellungen</td><td>Wiederherstellung auf einem anderen Telefon</td></tr>
 <tr><td>Anmeldezeiten und technische Protokolle bei Supabase</td><td>Sicherheit und Missbrauchsschutz</td></tr>
@@ -208,6 +209,7 @@ Standardvertragsklauseln; Anfragen an öffentliche Datendienste enthalten nur Ko
 <h2>7. Speicherdauer</h2>
 <ul>
 <li>Konto, Profil, Chat, Bewertungen und Cloud-Kopie: bis Sie sie oder Ihr Konto löschen.</li>
+<li>Ein Zähler Ihrer Beiträge gegen Spam (nur Zeit und Art, kein Text): 24 Stunden.</li>
 <li>Weg- und Wettermeldungen verfallen je nach Art automatisch nach 3 Stunden bis 7 Tagen.</li>
 <li>Mehrfach gemeldete, ausgeblendete Beiträge kann der Entwickler löschen.</li>
 <li>Technische Protokolle bei Supabase: wenige Tage. Sicherungen können gelöschte Daten bis zu 7 Tage enthalten, bis sie überschrieben werden.</li>
@@ -267,9 +269,9 @@ modelo do aparelho) fica no telemóvel e só sai se decidir partilhá-lo. Não c
 <p>A conta é opcional. Se a criar, é guardado no nosso servidor (Supabase, secção 5):</p>
 <div class="table-scroll"><table>
 <tr><th>Dados</th><th>Finalidade</th></tr>
-<tr><td>Email e palavra-passe (só como hash seguro) ou o email da conta Google, se entrar com Google</td><td>Início de sessão, recuperação da palavra-passe, avisos sobre a conta</td></tr>
+<tr><td>Email e palavra-passe (só como hash seguro) ou, se entrar com Google, o email, o nome e o endereço da fotografia de perfil da conta Google (só você vê o nome e a fotografia)</td><td>Início de sessão, recuperação da palavra-passe, avisos sobre a conta</td></tr>
 <tr><td>Nome público e um identificador aleatório</td><td>Mostrado junto das publicações</td></tr>
-<tr><td>Publicações: chat, avaliações, votos e relatos de trilhos ou tempo, com o local a que se referem</td><td>Visíveis para todos os utilizadores</td></tr>
+<tr><td>Publicações: chat, avaliações, respostas a avaliações, votos e relatos de trilhos ou tempo, com o local a que se referem</td><td>Visíveis para todos os utilizadores</td></tr>
 <tr><td>Denúncias que faz sobre outras publicações</td><td>Moderação</td></tr>
 <tr><td>Cópia na nuvem: pontos guardados, planos, ecrã principal e definições</td><td>Restaurar noutro telemóvel</td></tr>
 <tr><td>Horas de início de sessão e registos técnicos da Supabase</td><td>Segurança e prevenção de abusos</td></tr>
@@ -307,6 +309,7 @@ contratuais-tipo; os pedidos a serviços públicos contêm apenas coordenadas e 
 <h2>7. Conservação</h2>
 <ul>
 <li>Conta, perfil, chat, avaliações e cópia na nuvem: até os apagar ou apagar a conta.</li>
+<li>Um contador das suas publicações contra spam (só hora e tipo, sem texto): 24 horas.</li>
 <li>Relatos de trilhos e tempo expiram automaticamente entre 3 horas e 7 dias, conforme o tipo.</li>
 <li>Publicações ocultadas após várias denúncias podem ser apagadas pelo programador.</li>
 <li>Registos técnicos da Supabase: poucos dias. As cópias de segurança podem conter dados apagados até 7 dias.</li>
@@ -367,9 +370,9 @@ IP-адрес, название и версию приложения. Мы эт�
 <p>Аккаунт необязателен. Если вы его создадите, на нашем сервере (Supabase, раздел 5) хранится:</p>
 <div class="table-scroll"><table>
 <tr><th>Данные</th><th>Зачем</th></tr>
-<tr><td>E-mail и пароль (только в виде защищённого хеша) либо e-mail аккаунта Google при входе через Google</td><td>Вход, сброс пароля, важные уведомления об аккаунте</td></tr>
+<tr><td>E-mail и пароль (только в виде защищённого хеша) либо, при входе через Google, e-mail, имя и адрес фото профиля Google (имя и фото видите только вы)</td><td>Вход, сброс пароля, важные уведомления об аккаунте</td></tr>
 <tr><td>Имя в сообществе и случайный идентификатор</td><td>Показывается рядом с вашими записями</td></tr>
-<tr><td>Записи сообщества: чат, отзывы, оценки, голоса, отметки о тропах и погоде с указанием места</td><td>Видны всем пользователям</td></tr>
+<tr><td>Записи сообщества: чат, отзывы, ответы на отзывы, оценки, голоса, отметки о тропах и погоде с указанием места</td><td>Видны всем пользователям</td></tr>
 <tr><td>Ваши жалобы на чужие записи</td><td>Модерация</td></tr>
 <tr><td>Облачная копия: сохранённые точки, планы, раскладка главного экрана и настройки</td><td>Восстановление на другом телефоне</td></tr>
 <tr><td>Время входа и технические журналы Supabase</td><td>Безопасность и защита от злоупотреблений</td></tr>
@@ -406,7 +409,8 @@ OpenStreetMap Foundation (карта и поиск), OpenTopoMap, Esri (спут
 <h2>7. Сроки хранения</h2>
 <ul>
 <li>Аккаунт, профиль, чат, отзывы и облачная копия: пока вы не удалите их или аккаунт.</li>
-<li>Отметки о тропах и погоде удаляются автоматически через 3 часа – 7 дней в зависимости от типа.</li>
+<li>Отметки о тропах и погоде перестают действовать через 3 часа – 7 дней в зависимости от типа и затем удаляются автоматически.</li>
+<li>Счётчик ваших записей для защиты от спама (время и вид записи, без текста): 24 часа.</li>
 <li>Записи, скрытые после нескольких жалоб, разработчик может удалить.</li>
 <li>Технические журналы Supabase хранятся несколько дней. В резервных копиях удалённые данные могут оставаться до 7 дней, пока копии не перезапишутся.</li>
 </ul>
