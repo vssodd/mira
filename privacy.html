@@ -65,8 +65,8 @@ account or content data.</li>
 <p>Creating an account is optional. If you do, the following is stored on our backend (Supabase, see section 5):</p>
 <div class="table-scroll"><table>
 <tr><th>Data</th><th>Why</th></tr>
-<tr><td>E-mail address and password (stored only as a secure hash), or your Google account e-mail, name and the address of your profile picture if you sign in with Google (name and picture are shown to you only)</td><td>Sign-in, password reset, important notices about your account</td></tr>
-<tr><td>Display name and a random user ID</td><td>Shown next to your posts</td></tr>
+<tr><td>E-mail address and password (stored only as a secure hash), or your Google account e-mail, name and the address of your profile picture if you sign in with Google (the picture and the full name are shown to you only; your first name is shown next to what you post unless you set a nickname)</td><td>Sign-in, password reset, important notices about your account</td></tr>
+<tr><td>First name from the account or the nickname you set, and a random user ID</td><td>Shown next to your posts</td></tr>
 <tr><td>Community posts: chat messages, reviews, replies to reviews, ratings, votes and trail or weather reports, with the place they refer to</td><td>Shown to all users of the app</td></tr>
 <tr><td>Reports you file about other posts</td><td>Moderation</td></tr>
 <tr><td>Cloud copy: saved points, plans, home-screen layout and app settings</td><td>Restore your setup on another phone</td></tr>
@@ -370,8 +370,8 @@ IP-адрес, название и версию приложения. Мы эт�
 <p>Аккаунт необязателен. Если вы его создадите, на нашем сервере (Supabase, раздел 5) хранится:</p>
 <div class="table-scroll"><table>
 <tr><th>Данные</th><th>Зачем</th></tr>
-<tr><td>E-mail и пароль (только в виде защищённого хеша) либо, при входе через Google, e-mail, имя и адрес фото профиля Google (имя и фото видите только вы)</td><td>Вход, сброс пароля, важные уведомления об аккаунте</td></tr>
-<tr><td>Имя в сообществе и случайный идентификатор</td><td>Показывается рядом с вашими записями</td></tr>
+<tr><td>E-mail и пароль (только в виде защищённого хеша) либо, при входе через Google, e-mail, имя и адрес фото профиля Google (фото и полное имя видите только вы; рядом с вашими записями показывается только имя без фамилии, если вы не задали никнейм)</td><td>Вход, сброс пароля, важные уведомления об аккаунте</td></tr>
+<tr><td>Имя из аккаунта (без фамилии) или заданный вами никнейм и случайный идентификатор</td><td>Показывается рядом с вашими записями</td></tr>
 <tr><td>Записи сообщества: чат, отзывы, ответы на отзывы, оценки, голоса, отметки о тропах и погоде с указанием места</td><td>Видны всем пользователям</td></tr>
 <tr><td>Ваши жалобы на чужие записи</td><td>Модерация</td></tr>
 <tr><td>Облачная копия: сохранённые точки, планы, раскладка главного экрана и настройки</td><td>Восстановление на другом телефоне</td></tr>
