@@ -24,7 +24,7 @@
     document.querySelectorAll("a[data-keep-lang]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), location.href);
       u.searchParams.set("lang", l);
-      a.setAttribute("href", u.pathname.split("/").pop() + u.search);
+      a.setAttribute("href", u.pathname + u.search);
     });
     document.dispatchEvent(new CustomEvent("mira:lang", { detail: l }));
   }

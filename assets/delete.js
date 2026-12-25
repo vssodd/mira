@@ -78,9 +78,19 @@
     location.assign(URL_ + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(back));
   }
 
+  // Photos and videos lie outside the database: they go first, a hundred at a time.
+  function dropFiles(n) {
+    var me = "";
+    try { me = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch (e) { return Promise.reject(e); }
+    return api("/storage/v1/object/list/community", { method: "POST", auth: token, body: { prefix: me, limit: 100 } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (l) {
+      if (!l.length || n > 40) return;
+      return api("/storage/v1/object/community", { method: "DELETE", auth: token, body: { prefixes: l.map(function (f) { return me + "/" + f.name; }) } }).then(function (r) { if (!r.ok) throw new Error("files " + r.status); return dropFiles(n + 1); });
+    });
+  }
+
   function del() {
     var btn = $("delete-btn"); btn.disabled = true; status("delete-status", t("busy"));
-    api("/rest/v1/rpc/delete_me", { method: "POST", auth: token, body: {} })
+    dropFiles(0).then(function () { return api("/rest/v1/rpc/delete_me", { method: "POST", auth: token, body: {} }); })
       .then(function (r) {
         if (!r.ok) throw new Error("delete " + r.status);
         token = null;
