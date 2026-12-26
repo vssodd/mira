@@ -16,5 +16,5 @@ window.MIRA = {
   playUrl: "https://play.google.com/store/apps/details?id=com.vlad.madeiraweather",
 
   // Date the current privacy policy takes effect.
-  effectiveDate: "2026-12-25",
+  effectiveDate: "2026-12-26",
 };
