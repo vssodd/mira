@@ -25,7 +25,7 @@
     if (!/^[0-9a-hjkmnp-tv-z]{10}$/.test(code)) { $("gone").hidden = false; return; }
     var store = String(cfg.playUrl || "") + "&referrer=" + encodeURIComponent(kind + "=" + code);       // the app reads this after the installation and opens the link by itself
     var stay = location.origin + location.pathname + "?stay=1#" + code;
-    var intent = "intent://" + kind + "/" + code + "#Intent;scheme=madeiraweather;package=com.vlad.madeiraweather;S.browser_fallback_url=" + encodeURIComponent(published ? store : stay) + ";end";
+    var intent = "intent://" + kind + "/" + code + "#Intent;scheme=madeiraweather;package=com.vssod.mira;S.browser_fallback_url=" + encodeURIComponent(published ? store : stay) + ";end";
     $("open").href = intent; $("go").hidden = !android; $("other").hidden = android; $("soon").hidden = published || !android;
     if (published) { $("install").href = store; $("install").hidden = !android; }
     document.addEventListener("mira:lang", show);

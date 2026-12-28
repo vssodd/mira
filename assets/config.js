@@ -13,7 +13,7 @@ window.MIRA = {
   supabaseAnonKey: "sb_publishable_nZQfr9R7lqyaLm3qeUBZpA_8mRMC_x-",
 
   // Google Play page (works once the app is published).
-  playUrl: "https://play.google.com/store/apps/details?id=com.vlad.madeiraweather",
+  playUrl: "https://play.google.com/store/apps/details?id=com.vssod.mira",
 
   // Date the current privacy policy takes effect.
   effectiveDate: "2026-12-26",
