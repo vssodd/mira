@@ -68,3 +68,8 @@
 
   window.MIRA_LANG = function () { return document.documentElement.lang || "en"; };
 })();
+// On a phone the menu is wider than the screen: bring the open page into view, also after the language changes.
+(function () {
+  function show() { var n = document.querySelector("nav.links"), a = n && n.querySelector('[aria-current="page"]'); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; }
+  show(); new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
