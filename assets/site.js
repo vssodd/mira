@@ -73,3 +73,40 @@
   function show() { var n = document.querySelector("nav.links"), a = n && n.querySelector('[aria-current="page"]'); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; }
   show(); new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
+// Pictures of the app: arrows, dots and dragging with the mouse in place of the system scroll bar.
+(function () {
+  var WORD = { en: ["Previous pictures", "Next pictures", "Picture"], de: ["Vorherige Bilder", "Nächste Bilder", "Bild"], pt: ["Imagens anteriores", "Imagens seguintes", "Imagem"], ru: ["Предыдущие картинки", "Следующие картинки", "Картинка"] };
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".shots").forEach(function (row) {
+    var pics = Array.prototype.slice.call(row.querySelectorAll("img")); if (pics.length < 2) return;
+    var lang = (row.closest("[data-lang]") || document.documentElement).getAttribute(row.closest("[data-lang]") ? "data-lang" : "lang"), w = WORD[lang] || WORD.en;
+    var box = document.createElement("div"); box.className = "shots-box"; row.parentNode.insertBefore(box, row); box.appendChild(row); row.tabIndex = 0;
+    function step() { return pics[1].offsetLeft - pics[0].offsetLeft; }
+    function end() { return row.scrollWidth - row.clientWidth; }
+    function go(x) { row.scrollTo({ left: Math.max(0, Math.min(end(), x)), behavior: calm.matches ? "auto" : "smooth" }); }
+    function button(cls, label, act) { var b = document.createElement("button"); b.type = "button"; if (cls) b.className = cls; b.setAttribute("aria-label", label); b.addEventListener("click", act); return b; }
+    function arrow(cls, label, d, dir) {
+      var b = button("shots-arrow " + cls, label, function () { go((Math.round(row.scrollLeft / step()) + dir * Math.max(1, Math.floor(row.clientWidth / step()))) * step()); });
+      var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", d); s.appendChild(p); b.appendChild(s); box.appendChild(b); return b;
+    }
+    var prev = arrow("prev", w[0], "M15 5l-7 7 7 7", -1), next = arrow("next", w[1], "M9 5l7 7-7 7", 1), dots = document.createElement("div"); dots.className = "shots-dots"; box.appendChild(dots);
+    function draw() {
+      if (!row.clientWidth) return;                                       // the row of another language is hidden
+      var n = Math.max(1, Math.ceil(end() / step() - 0.05) + 1);          // as many dots as there are places to stop
+      if (dots.children.length !== n) { dots.textContent = ""; for (var i = 0; i < n; i++) (function (k) { dots.appendChild(button("", w[2] + " " + (k + 1), function () { go(k * step()); })); })(i); }
+      dots.hidden = n < 2;
+      var at = row.scrollLeft >= end() - 2 ? n - 1 : Math.min(n - 1, Math.round(row.scrollLeft / step()));
+      Array.prototype.forEach.call(dots.children, function (b, i) { b.setAttribute("aria-current", i === at ? "true" : "false"); });
+      prev.disabled = row.scrollLeft < 2; next.disabled = row.scrollLeft >= end() - 2;
+    }
+    var from = null, left = 0;
+    row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    row.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button === 0) { from = e.clientX; left = row.scrollLeft; } });
+    window.addEventListener("pointermove", function (e) { if (from === null) return; if (Math.abs(e.clientX - from) > 4) row.classList.add("drag"); row.scrollLeft = left - (e.clientX - from); });
+    ["pointerup", "pointercancel", "blur"].forEach(function (t) { window.addEventListener(t, function () { if (from === null) return; from = null; var x = Math.round(row.scrollLeft / step()) * step(); row.classList.remove("drag"); go(x); }); });
+    row.addEventListener("scroll", draw, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(row); else window.addEventListener("resize", draw);
+    pics.forEach(function (i) { i.addEventListener("load", draw); }); draw();
+  });
+})();

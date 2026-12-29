@@ -100,3 +100,26 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .stops li { display: flex; gap: 14px; padding: 13px 16px; background: var(--panel); border-radius: 14px; margin-bottom: 8px; }
 .stops time { color: var(--accent); font-weight: 700; min-width: 50px; }
 [hidden] { display: none !important; }
+
+/* The row of pictures: round arrows and dots instead of the system scroll bar. Without JavaScript the row still scrolls by hand. */
+* { scrollbar-color: #33425a transparent; }
+.table-scroll { scrollbar-width: thin; }
+.shots { scrollbar-width: none; scroll-snap-type: x mandatory; margin-bottom: 0; padding-bottom: 4px; border-radius: 18px; }
+.shots::-webkit-scrollbar { display: none; }
+.shots:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shots img { user-select: none; }
+.shots.drag { cursor: grabbing; scroll-snap-type: none; }
+.shots-box { position: relative; margin: 18px 0 22px; }
+.shots-box .shots { margin-top: 0; }
+.shots-arrow { position: absolute; top: calc(50% - 38px); width: 46px; height: 46px; padding: 0; display: none; place-items: center; background: rgba(22,29,41,.92); color: var(--text); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 6px 20px rgba(0,0,0,.45); transition: opacity .2s, background .2s; }
+.shots-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.shots-arrow:hover { background: var(--accent); color: var(--accent-ink); }
+.shots-arrow:disabled { opacity: 0; pointer-events: none; }
+.shots-arrow.prev { left: -16px; } .shots-arrow.next { right: -16px; }
+@media (hover: hover) and (pointer: fine) { .shots-arrow { display: grid; } .shots { cursor: grab; } }
+.shots-dots { display: flex; justify-content: center; gap: 0; margin-top: 8px; }
+.shots-dots button { width: 24px; height: 28px; padding: 0; background: none; display: grid; place-items: center; }
+.shots-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #3a4a62; transition: width .2s, background .2s; }
+.shots-dots button[aria-current="true"] { width: 36px; }
+.shots-dots button[aria-current="true"]::before { width: 24px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .shots-arrow, .shots-dots button::before { transition: none; } }
