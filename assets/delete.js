@@ -22,7 +22,7 @@
           net: "Нет связи с сервером. Попробуйте позже или воспользуйтесь способом по e-mail ниже.", failed: "Не удалось удалить. Попробуйте ещё раз или напишите по e-mail.",
           oauth: "Вход через Google отменён или не удался." },
   };
-  function t(k) { var l = (window.MIRA_LANG && window.MIRA_LANG()) || "en"; return (T[l] || T.en)[k]; }
+  function t(k) { var l = (window.MIRA_LANG && window.MIRA_LANG()) || "en"; var w = ((window.MIRA_WORDS || {})[l] || {}).del, i = ["busy", "badLogin", "unconfirmed", "net", "failed", "oauth"].indexOf(k); return w ? w[i] : (T[l] || T.en)[k]; }
   function $(id) { return document.getElementById(id); }
   function status(id, msg, kind) { var el = $(id); el.textContent = msg || ""; el.className = "status" + (kind ? " " + kind : ""); }
 

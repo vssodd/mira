@@ -6,7 +6,7 @@
   var LOCALE = { en: "en-GB", de: "de-DE", pt: "pt-PT", ru: "ru-RU" };
   function $(id) { return document.getElementById(id); }
   function lang() { return (window.MIRA_LANG && window.MIRA_LANG()) || "en"; }
-  function day(s) { var p = String(s).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString(LOCALE[lang()] || "en-GB", { weekday: "short", day: "numeric", month: "long" }); }
+  function day(s) { var p = String(s).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString(LOCALE[lang()] || lang(), { weekday: "short", day: "numeric", month: "long" }); }
   var got = null, kind = "plan", code = "";
 
   function show() {

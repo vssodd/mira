@@ -17,9 +17,9 @@ span.missing:empty::before { content: "[not set]"; }
 
 /* Language blocks: English is visible without JavaScript; the script switches by <html lang>. */
 [data-lang] { display: none; }
-html[lang="en"] [data-lang="en"], html[lang="de"] [data-lang="de"],
-html[lang="pt"] [data-lang="pt"], html[lang="ru"] [data-lang="ru"] { display: revert; }
-html:not([lang="de"]):not([lang="pt"]):not([lang="ru"]) [data-lang="en"] { display: revert; }
+html[lang="bg"] [data-lang="bg"], html[lang="cs"] [data-lang="cs"], html[lang="da"] [data-lang="da"], html[lang="de"] [data-lang="de"], html[lang="et"] [data-lang="et"], html[lang="el"] [data-lang="el"], html[lang="en"] [data-lang="en"], html[lang="es"] [data-lang="es"], html[lang="fr"] [data-lang="fr"], html[lang="ga"] [data-lang="ga"], html[lang="hr"] [data-lang="hr"], html[lang="it"] [data-lang="it"], html[lang="lv"] [data-lang="lv"], html[lang="lt"] [data-lang="lt"], html[lang="hu"] [data-lang="hu"], html[lang="mt"] [data-lang="mt"], html[lang="nl"] [data-lang="nl"], html[lang="pl"] [data-lang="pl"], html[lang="pt"] [data-lang="pt"], html[lang="ro"] [data-lang="ro"], html[lang="ru"] [data-lang="ru"], html[lang="sk"] [data-lang="sk"], html[lang="sl"] [data-lang="sl"], html[lang="fi"] [data-lang="fi"], html[lang="sv"] [data-lang="sv"], html[lang="uk"] [data-lang="uk"] { display: revert; }
+html:not([lang="de"]):not([lang="pt"]):not([lang="ru"]) .full-en { display: revert; }       /* the legal texts exist in four languages */
+.full-title { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-weight: 700; }
 
 header.top { border-bottom: 1px solid var(--line); background: rgba(14,22,34,.92); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(8px); }
 /* Two rows in every language: name and languages, then the menu, so that nothing jumps when the language changes. */
@@ -31,9 +31,21 @@ nav.links::-webkit-scrollbar { display: none; }
 nav.links a { color: var(--muted); text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent; }
 nav.links a[aria-current="page"] { border-bottom-color: var(--accent); }
 nav.links a:hover, nav.links a[aria-current="page"] { color: var(--text); }
-.lang-switch { margin-left: auto; display: flex; gap: 2px; background: var(--panel); border-radius: 999px; padding: 3px; }
-.lang-switch a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; text-transform: uppercase; }
-.lang-switch a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.lang-switch { margin-left: auto; position: relative; }
+.lang-switch summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; user-select: none; }
+.lang-switch summary::-webkit-details-marker { display: none; }
+.lang-switch summary:hover, .lang-switch[open] summary { background: var(--panel2); }
+.lang-switch summary:focus-visible, .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lang-switch svg { width: 17px; height: 17px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang-switch .chev { transition: transform .2s; } .lang-switch[open] .chev { transform: rotate(180deg); }
+.langs { position: absolute; right: 0; top: calc(100% + 8px); width: min(440px, calc(100vw - 40px)); max-height: min(70vh, 520px); overflow-y: auto; scrollbar-width: thin; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 2px; background: var(--panel); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 8px; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+.lang-switch a { color: var(--text); text-decoration: none; font-size: 15px; padding: 9px 12px; border-radius: 12px; }
+.lang-switch a:hover { background: var(--panel2); }
+.lang-switch a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.contact .address { font-size: clamp(15px, 4.7vw, 24px); font-weight: 700; margin: 2px 0 14px; overflow-wrap: anywhere; user-select: all; }
+.contact .row { margin-bottom: 0; }
+a.card { text-decoration: none; color: var(--text); } a.card h3 { margin: 0; font-size: 16px; } a.card:hover { background: var(--panel2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 main { padding: 28px 0 56px; }
 h1 { font-size: clamp(28px, 6vw, 37px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }

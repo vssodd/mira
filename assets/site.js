@@ -1,7 +1,7 @@
 // Language choice and config values for every page. No cookies, no analytics, no outside requests.
 (function () {
   "use strict";
-  var LANGS = ["en", "de", "pt", "ru"];
+  var NAMES = window.MIRA_LANGS || { en: "English" }, LANGS = Object.keys(NAMES);
   var cfg = window.MIRA || {};
 
   function pickLang() {
@@ -20,6 +20,9 @@
     document.querySelectorAll(".lang-switch a").forEach(function (a) {
       a.setAttribute("aria-current", a.dataset.l === l ? "true" : "false");
     });
+    var now = document.getElementById("lang-now"); if (now) now.textContent = NAMES[l];
+    var h = Array.prototype.filter.call(document.querySelectorAll("main h1, main h1 > span"), function (e) { return e.offsetWidth && !e.querySelector("[data-lang]"); })[0];
+    if (h && !document.querySelector(".hero") && !document.getElementById("link")) document.title = "Mira · " + h.textContent;
     // Keep the language when moving between pages.
     document.querySelectorAll("a[data-keep-lang]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), location.href);
@@ -59,6 +62,7 @@
         u.searchParams.set("lang", a.dataset.l);
         history.replaceState(null, "", u.pathname + u.search + u.hash);
         setLang(a.dataset.l);
+        var d = a.closest("details"); d.open = false; d.querySelector("summary").focus({ preventScroll: true });
       });
     });
     setLang(pickLang());
@@ -79,7 +83,7 @@
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll(".shots").forEach(function (row) {
     var pics = Array.prototype.slice.call(row.querySelectorAll("img")); if (pics.length < 2) return;
-    var lang = (row.closest("[data-lang]") || document.documentElement).getAttribute(row.closest("[data-lang]") ? "data-lang" : "lang"), w = WORD[lang] || WORD.en;
+    var lang = (row.closest("[data-lang]") || document.documentElement).getAttribute(row.closest("[data-lang]") ? "data-lang" : "lang"), w = WORD[lang] || ((window.MIRA_WORDS || {})[lang] || {}).shots || WORD.en;
     var box = document.createElement("div"); box.className = "shots-box"; row.parentNode.insertBefore(box, row); box.appendChild(row); row.tabIndex = 0;
     function step() { return pics[1].offsetLeft - pics[0].offsetLeft; }
     function end() { return row.scrollWidth - row.clientWidth; }
@@ -108,5 +112,21 @@
     row.addEventListener("scroll", draw, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(draw).observe(row); else window.addEventListener("resize", draw);
     pics.forEach(function (i) { i.addEventListener("load", draw); }); draw();
+  });
+})();
+// The list of languages closes with a tap beside it or with Escape. On the contact page the address can be copied.
+(function () {
+  var d = document.querySelector("details.lang-switch");
+  if (d) {
+    document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+  }
+  var b = document.getElementById("copy"); if (!b) return;
+  var word = document.getElementById("copy-word"), done = document.getElementById("copied"), box = document.getElementById("address"), timer = 0;
+  function ok() { word.hidden = true; done.hidden = false; document.getElementById("copy-status").textContent = done.innerText; clearTimeout(timer); timer = setTimeout(function () { word.hidden = false; done.hidden = true; }, 2500); }
+  function select() { var r = document.createRange(), s = getSelection(); r.selectNodeContents(box); s.removeAllRanges(); s.addRange(r); return document.execCommand("copy"); }
+  b.addEventListener("click", function () {
+    var text = box.textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { if (select()) ok(); }); else if (select()) ok();
   });
 })();
